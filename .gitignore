@@ -1,0 +1,44 @@
+# Dependencias de Node y PHP
+node_modules/
+vendor/
+
+# Archivos de entorno con credenciales
+.env
+.env.backup
+.env.production
+
+# Logs y caché
+*.log
+storage/logs/*
+bootstrap/cache/*
+
+# IDE y editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Docker (opcional, si no quieres subir imágenes)
+# certs/
+
+# Compilados de Vite
+public/build/
+public/hot/
+
+# Archivos temporales
+*.tmp
+
+# Certificados SSL (se generan automáticamente)
+certs/
+
+# Volúmenes de Docker (datos persistentes)
+volumes/
+
+# Archivos de entorno con credenciales
+.env
+dynu-credentials.ini

@@ -1,0 +1,63 @@
+services:
+  web:
+    build: .
+    container_name: webserver
+    volumes:
+      - ./app:/var/www/html
+      - ./certs:/etc/letsencrypt:ro
+    ports:
+      - "80:80"
+      - "443:443"
+    networks:
+      - web_network
+    depends_on:
+      - db
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.node
+    container_name: frontend_vite
+    volumes:
+      - ./app:/var/www/html
+    ports:
+      - "5173:5173"
+    networks:
+      - web_network
+    restart: always
+    command: sh -c "npm install && npm run build && tail -f /dev/null"
+
+  db:
+    image: mariadb:latest
+    container_name: database
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_DATABASE}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - database_data:/var/lib/mysql
+    networks:
+      - web_network
+    restart: always
+
+  phpmyadmin:
+    image: phpmyadmin
+    container_name: phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    volumes:
+      - phpmyadmin_data:/sessions
+    networks:
+      - web_network
+    restart: always
+
+volumes:
+  database_data:
+  phpmyadmin_data:
+
+networks:
+  web_network:
+    driver: bridge
